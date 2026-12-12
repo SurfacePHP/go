@@ -13,7 +13,8 @@ try {
     $preferences = $storage->exists('preferences.json') ? $storage->readJson('preferences.json') : [];
 } catch (Throwable) {}
 $theme = new Signal(in_array($preferences['theme'] ?? '', ['system', 'light', 'dark'], true) ? $preferences['theme'] : 'system', key: false);
-$recent = new Signal(array_values(array_filter($preferences['recent'] ?? [], 'is_string')), key: false);
+$history = is_array($preferences['recent'] ?? null) ? $preferences['recent'] : [];
+$recent = new Signal(array_slice(array_values(array_filter($history, 'is_string')), 0, 5), key: false);
 $page = new Signal('home', key: false);
 $manual = new Signal(false, key: false);
 $address = new Signal('http://127.0.0.1:8765', key: false);
@@ -153,7 +154,7 @@ App::run(static function () use ($page, $manual, $address, $token, $recent, $the
         ], class: $cardStyle);
         $sections[] = new Column('about-card', [
             new Text('about-title', 'About Surface Go', class: 'text-lg font-semibold'),
-            new Text('about-version', 'Version 0.1.0 • Development preview', class: 'text-sm text-muted-foreground'),
+            new Text('about-version', 'Version 0.1.1 • Development preview', class: 'text-sm text-muted-foreground'),
             new Text('about-runtime', 'PHP + native NSH renderer', class: 'text-sm'),
             new Text('about-plugins', '12 Android plugins built in', class: 'text-sm'),
             new Text('about-connection', 'Local connections use HTTP. Pair only with a trusted development server.', class: 'text-xs text-muted-foreground'),
