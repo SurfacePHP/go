@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SurfacePHP/go/releases/tag/v0.1.1"><img alt="Private preview 0.1.1" src="https://img.shields.io/badge/preview-0.1.1-444950?style=flat-square&amp;logo=github"></a>
+  <a href="https://github.com/SurfacePHP/go/releases"><img alt="Android preview" src="https://img.shields.io/badge/Android-preview-444950?style=flat-square&amp;logo=github"></a>
   <img alt="Android ARM64 and x86_64" src="https://img.shields.io/badge/Android-ARM64%20%2F%20x86__64-14765e?style=flat-square&amp;logo=android&amp;logoColor=white">
   <a href="https://github.com/SurfacePHP/surface/blob/main/docs/plugins.md"><img alt="33 official plugins" src="https://img.shields.io/badge/plugins-33-14765e?style=flat-square"></a>
   <a href="#sponsors"><img alt="Sponsor: Layeron" src="https://img.shields.io/badge/Sponsor-Layeron-25272b?style=flat-square&amp;logo=githubsponsors&amp;logoColor=ff91c1"></a>
@@ -23,7 +23,7 @@
 
 ## Installation
 
-[Download Android APK](https://github.com/SurfacePHP/go/releases/download/v0.1.1/surface-go-0.1.1.apk) · [Install the desktop SDK](https://github.com/SurfacePHP/surface#installation)
+[Download Android APK](https://github.com/SurfacePHP/go/releases) · [Install the desktop SDK](https://github.com/SurfacePHP/surface#installation)
 
 ## Pair your device
 

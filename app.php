@@ -155,7 +155,7 @@ App::run(static function () use ($page, $manual, $address, $token, $recent, $the
         ], class: $cardStyle);
         $sections[] = new Column('about-card', [
             new Text('about-title', 'About Surface Go', class: 'text-lg font-semibold'),
-            new Text('about-version', 'Version 0.1.1 • Development preview', class: 'text-sm text-muted-foreground'),
+            new Text('about-version', 'Version 0.2.0 • Public preview', class: 'text-sm text-muted-foreground'),
             new Text('about-runtime', 'PHP + native NSH renderer', class: 'text-sm'),
             new Text('about-plugins', '12 Android plugins built in', class: 'text-sm'),
             new Text('about-connection', 'Local connections use HTTP. Pair only with a trusted development server.', class: 'text-xs text-muted-foreground'),
