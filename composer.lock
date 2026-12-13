@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6c118e040d2c251337067cf5bf9a84e7",
+    "content-hash": "c4983281b628d2c63b2270903dd0ab16",
     "packages": [
         {
             "name": "surfacephp/biometrics",
@@ -99,6 +99,40 @@
             }
         },
         {
+            "name": "surfacephp/charts",
+            "version": "0.1.0",
+            "dist": {
+                "type": "path",
+                "url": "../../plugins/charts",
+                "reference": "e0fcc694f14eec86621f87eb418adc8a17aa506d"
+            },
+            "require": {
+                "php": "^8.4",
+                "surfacephp/surface": ">=0.1.0 <2.0"
+            },
+            "type": "library",
+            "extra": {
+                "surfacephp": {
+                    "features": [
+                        "charts"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Surface\\Charts\\": "src/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "Native bar and line charts for SurfacePHP",
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
+        },
+        {
             "name": "surfacephp/clipboard",
             "version": "0.1.0",
             "dist": {
@@ -162,6 +196,74 @@
                 "MIT"
             ],
             "description": "Native device information plugin for SurfacePHP",
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
+        },
+        {
+            "name": "surfacephp/editor",
+            "version": "0.1.0",
+            "dist": {
+                "type": "path",
+                "url": "../../plugins/editor",
+                "reference": "762c181e0a5bd6f5117adcb746851cb5c9c117a9"
+            },
+            "require": {
+                "php": "^8.4",
+                "surfacephp/surface": ">=0.1.0 <2.0"
+            },
+            "type": "library",
+            "extra": {
+                "surfacephp": {
+                    "features": [
+                        "editor"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Surface\\Editor\\": "src/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "Native code editor and diff viewer for SurfacePHP",
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
+        },
+        {
+            "name": "surfacephp/emoji-picker",
+            "version": "0.1.0",
+            "dist": {
+                "type": "path",
+                "url": "../../plugins/emoji-picker",
+                "reference": "ffff5cd62d2cf2231f1e90f416a787bc2acf1189"
+            },
+            "require": {
+                "php": "^8.4",
+                "surfacephp/surface": ">=0.1.0 <2.0"
+            },
+            "type": "library",
+            "extra": {
+                "surfacephp": {
+                    "features": [
+                        "emoji-picker"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Surface\\EmojiPicker\\": "src/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "Native searchable emoji picker for SurfacePHP",
             "transport-options": {
                 "symlink": false,
                 "relative": true
@@ -284,6 +386,40 @@
             }
         },
         {
+            "name": "surfacephp/math",
+            "version": "0.1.0",
+            "dist": {
+                "type": "path",
+                "url": "../../plugins/math",
+                "reference": "144ac3c5c3342ef65fb68992a8fab70f83fa640a"
+            },
+            "require": {
+                "php": "^8.4",
+                "surfacephp/surface": ">=0.1.0 <2.0"
+            },
+            "type": "library",
+            "extra": {
+                "surfacephp": {
+                    "features": [
+                        "math"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Surface\\Math\\": "src/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "Native TeX formula rendering for SurfacePHP",
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
+        },
+        {
             "name": "surfacephp/network",
             "version": "0.1.0",
             "dist": {
@@ -399,6 +535,74 @@
             }
         },
         {
+            "name": "surfacephp/photos",
+            "version": "0.1.0",
+            "dist": {
+                "type": "path",
+                "url": "../../plugins/photos",
+                "reference": "8ece6b14b292fff1a519f7cede4c0f8b964e7af0"
+            },
+            "require": {
+                "php": "^8.4",
+                "surfacephp/surface": ">=0.1.0 <2.0"
+            },
+            "type": "library",
+            "extra": {
+                "surfacephp": {
+                    "features": [
+                        "photos"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Surface\\Photos\\": "src/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "Native photo library access and picker for SurfacePHP",
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
+        },
+        {
+            "name": "surfacephp/push",
+            "version": "0.1.0",
+            "dist": {
+                "type": "path",
+                "url": "../../plugins/push",
+                "reference": "35bb6e840502099ec4631157ce53f9ffc79e4fb5"
+            },
+            "require": {
+                "php": "^8.4",
+                "surfacephp/surface": ">=0.1.0 <2.0"
+            },
+            "type": "library",
+            "extra": {
+                "surfacephp": {
+                    "features": [
+                        "push"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Surface\\Push\\": "src/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "Remote notification registration, presentation and delivery for SurfacePHP",
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
+        },
+        {
             "name": "surfacephp/qr-scanner",
             "version": "0.1.0",
             "dist": {
@@ -438,6 +642,40 @@
                 "MIT"
             ],
             "description": "On-device QR and barcode scanning for SurfacePHP",
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
+        },
+        {
+            "name": "surfacephp/rich-editor",
+            "version": "0.1.0",
+            "dist": {
+                "type": "path",
+                "url": "../../plugins/rich-editor",
+                "reference": "0737d858f9bc99dafc069a6aa9ac766ef65f15ff"
+            },
+            "require": {
+                "php": "^8.4",
+                "surfacephp/surface": ">=0.1.0 <2.0"
+            },
+            "type": "library",
+            "extra": {
+                "surfacephp": {
+                    "features": [
+                        "rich-editor"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Surface\\RichEditor\\": "src/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "Native structured rich text editor for SurfacePHP",
             "transport-options": {
                 "symlink": false,
                 "relative": true
@@ -512,6 +750,108 @@
                 "MIT"
             ],
             "description": "Native text sharing plugin for SurfacePHP",
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
+        },
+        {
+            "name": "surfacephp/speech",
+            "version": "0.1.0",
+            "dist": {
+                "type": "path",
+                "url": "../../plugins/speech",
+                "reference": "c73980ffaed1d3b1a5bbdd9cd0dbad1400876208"
+            },
+            "require": {
+                "php": "^8.4",
+                "surfacephp/surface": ">=0.1.0 <2.0"
+            },
+            "type": "library",
+            "extra": {
+                "surfacephp": {
+                    "features": [
+                        "speech"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Surface\\Speech\\": "src/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "Native speech recognition sessions for SurfacePHP",
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
+        },
+        {
+            "name": "surfacephp/syntax-highlight",
+            "version": "0.1.0",
+            "dist": {
+                "type": "path",
+                "url": "../../plugins/syntax-highlight",
+                "reference": "1f542ab3e3bfbb502477a813fb333f06bc092712"
+            },
+            "require": {
+                "php": "^8.4",
+                "surfacephp/surface": ">=0.1.0 <2.0"
+            },
+            "type": "library",
+            "extra": {
+                "surfacephp": {
+                    "features": [
+                        "highlight"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Surface\\SyntaxHighlight\\": "src/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "Native code block highlighting for SurfacePHP",
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
+        },
+        {
+            "name": "surfacephp/terminal",
+            "version": "0.1.0",
+            "dist": {
+                "type": "path",
+                "url": "../../plugins/terminal",
+                "reference": "afa09eb22810a5e4cbd29012340989c83532e138"
+            },
+            "require": {
+                "php": "^8.4",
+                "surfacephp/surface": ">=0.1.0 <2.0"
+            },
+            "type": "library",
+            "extra": {
+                "surfacephp": {
+                    "features": [
+                        "terminal"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Surface\\Terminal\\": "src/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "Native terminal emulator view for SurfacePHP",
             "transport-options": {
                 "symlink": false,
                 "relative": true

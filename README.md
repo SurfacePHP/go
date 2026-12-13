@@ -14,6 +14,10 @@ bash apps/surface-go/build-android.sh
 The preview client is separate from the SDK and from production application
 packages. App-store release signing and the iOS build are pending.
 
+The development client includes 13 native plugins and 10 NSH feature
+packages. Install the PHP packages your project uses on the development
+computer as well. Platform availability varies by feature.
+
 The `surfacephp/qr-scanner` Android plugin uses ZXing Core 3.5.3 (Apache-2.0). Camera frames
 are decoded on-device and never uploaded. `surface go` prints the
 pairing QR when `qrencode` is installed.
