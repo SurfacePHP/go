@@ -3,69 +3,60 @@
 </p>
 
 <p align="center">
-  <strong>Preview native SurfacePHP apps on Android.</strong><br>
-  Edit PHP on your computer. See changes on your phone without rebuilding the APK.
+  <strong>Edit PHP on your computer. Preview native screens on Android.</strong>
 </p>
 
 <p align="center">
   <a href="https://github.com/SurfacePHP/go/releases/tag/v0.1.1"><img alt="Private preview 0.1.1" src="https://img.shields.io/badge/preview-0.1.1-444950?style=flat-square&amp;logo=github"></a>
   <img alt="Android ARM64 and x86_64" src="https://img.shields.io/badge/Android-ARM64%20%2F%20x86__64-14765e?style=flat-square&amp;logo=android&amp;logoColor=white">
-  <a href="#features"><img alt="33 official plugins" src="https://img.shields.io/badge/plugins-33-14765e?style=flat-square"></a>
+  <a href="https://github.com/SurfacePHP/surface/blob/main/docs/plugins.md"><img alt="33 official plugins" src="https://img.shields.io/badge/plugins-33-14765e?style=flat-square"></a>
   <a href="#sponsors"><img alt="Sponsor: Layeron" src="https://img.shields.io/badge/Sponsor-Layeron-25272b?style=flat-square&amp;logo=githubsponsors&amp;logoColor=ff91c1"></a>
 </p>
 
 <p align="center">
   <a href="#installation">Installation</a> ·
   <a href="#pair-your-device">Pair your device</a> ·
-  <a href="#features">Features</a> ·
-  <a href="#development">Development</a> ·
+  <a href="https://github.com/SurfacePHP/surface/blob/main/docs/wiki/Surface-Go.md">Guide</a> ·
+  <a href="https://github.com/SurfacePHP/surface">SurfacePHP</a> ·
   <a href="#sponsors">Sponsors</a>
 </p>
 
 ## Installation
 
-Install the [SurfacePHP SDK](https://github.com/SurfacePHP/surface#installation) on your computer. Download the [private Android preview](https://github.com/SurfacePHP/go/releases/tag/v0.1.1) or use GitHub CLI and ADB:
-
-```sh
-gh release download v0.1.1 -R SurfacePHP/go -p 'surface-go-0.1.1.apk*'
-sha256sum -c surface-go-0.1.1.apk.sha256
-adb install -r surface-go-0.1.1.apk
-```
+[Download Android APK](https://github.com/SurfacePHP/go/releases/download/v0.1.1/surface-go-0.1.1.apk) · [Install the desktop SDK](https://github.com/SurfacePHP/surface#installation)
 
 ## Pair your device
 
-From a native project directory, connect your phone over USB and run:
+Connect your phone over USB with debugging enabled. In your native project, run:
 
 ```sh
 adb reverse tcp:8765 tcp:8765
 surface go .
 ```
 
-Open **Surface Go** and scan the terminal QR code, or choose **Connect manually** and enter `http://127.0.0.1:8765` and the printed token. Install `qrencode` on your computer to display the QR code.
+Open **Surface Go** and scan the terminal QR code. Without `qrencode`, choose **Connect manually** and enter `http://127.0.0.1:8765` and the printed token.
+
+![PHP runs on your computer while Android renders the interface and sends events back](branding/preview.png)
+
+<details>
+<summary>Wi-Fi, plugins and development builds</summary>
 
 For trusted Wi-Fi, use `surface go . --host <LAN-IP>` instead. Preview traffic is token-authenticated but unencrypted.
 
-## Features
-
-| On your computer | On your phone |
-| :--- | :--- |
-| A persistent PHP worker runs your app and handles events. | NSH renders native controls and runs supported plugin operations. |
-| Source edits reload PHP and restore compatible Signals. | Return Home, switch themes and reconnect to recent servers. |
-
-The development build includes **23 native plugins and 10 NSH feature packages**. Install matching PHP packages in your project. New native code requires a new client build. Local project assets are not transferred.
+PHP edits reload automatically and restore compatible Signals. The development client includes all 33 official plugins. Install matching PHP packages in your project. New native code requires a new client build. Local project assets are not transferred.
 
 Pairing tokens are not saved. QR decoding runs on-device using ZXing Core 3.5.3 (Apache-2.0).
 
-## Development
-
-Build from the [SurfacePHP source checkout](https://github.com/SurfacePHP/surface) with its private submodules initialized:
+Build from a recursive [SurfacePHP checkout](https://github.com/SurfacePHP/surface):
 
 ```sh
 CARGO_BUILD_JOBS=1 bash apps/surface-go/build-android.sh x86_64 arm64-v8a
 ```
 
-The development APK is written to `dist/surface-go.apk`. Surface Go has its own release cycle. iOS and store signing are pending.
+The development APK is written to `dist/surface-go.apk`.
+
+</details>
 
 ## Sponsors
 
-**Fully funded by Layeron.**
+**Fully funded by [Layeron](https://layeron.dev).** · [Open Collective](https://opencollective.com/surfacephp) · [Become a sponsor](https://github.com/SurfacePHP/surface#sponsors)
