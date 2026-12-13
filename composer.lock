@@ -812,7 +812,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../plugins/photos",
-                "reference": "ff1fe33358e5ad93d303cbc575af3905350480b8"
+                "reference": "37e2b9ccb635d5976183280520a2fe0e0759fbee"
             },
             "require": {
                 "php": "^8.4",
@@ -822,7 +822,8 @@
             "extra": {
                 "surfacephp": {
                     "features": [
-                        "photos"
+                        "photos",
+                        "files"
                     ]
                 }
             },
