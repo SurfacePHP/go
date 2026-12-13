@@ -14,7 +14,7 @@ bash apps/surface-go/build-android.sh
 The preview client is separate from the SDK and from production application
 packages. App-store release signing and the iOS build are pending.
 
-The development client includes 13 native plugins and 10 NSH feature
+The development client includes 23 native plugins and 10 NSH feature
 packages. Install the PHP packages your project uses on the development
 computer as well. Platform availability varies by feature.
 
