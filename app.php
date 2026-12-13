@@ -2,10 +2,11 @@
 
 declare(strict_types=1);
 
-require getenv('SURFACE_AUTOLOAD') ?: (is_file(__DIR__.'/vendor/autoload.php')
-    ? __DIR__.'/vendor/autoload.php' : dirname(__DIR__, 2).'/autoload.php');
+require_once getenv('SURFACE_AUTOLOAD') ?: dirname(__DIR__, 2).'/autoload.php';
+require_once __DIR__.'/vendor/autoload.php';
 
-use Surface\{App, Button, Column, Input, Native, Nsh, Row, Signal, Storage, Text};
+use Surface\{App, Button, Column, Input, Nsh, Row, Signal, Storage, Text};
+use Surface\QrScanner\QrScanner;
 
 $storage = new Storage('surface-go');
 $preferences = [];
@@ -48,7 +49,7 @@ $scan = static function () use ($address, $token, $status, $scanning, $connect):
     $scanning->set(true);
     $status->set('');
     try {
-        Native::request('go_qr', 'scan')->then(
+        QrScanner::scan()->then(
             static function (?string $code) use ($address, $token, $status, $scanning, $connect): void {
                 $scanning->set(false);
                 if ($code === null) {

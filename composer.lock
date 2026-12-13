@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ceb48f6ba3041b48293b36fee7ddaa2c",
+    "content-hash": "6c118e040d2c251337067cf5bf9a84e7",
     "packages": [
         {
             "name": "surfacephp/biometrics",
@@ -393,6 +393,51 @@
                 "MIT"
             ],
             "description": "Explicit Android permission requests for SurfacePHP",
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
+        },
+        {
+            "name": "surfacephp/qr-scanner",
+            "version": "0.1.0",
+            "dist": {
+                "type": "path",
+                "url": "../../plugins/qr-scanner",
+                "reference": "2211c05d73d96d0386b1f3158175d3f1e745fa19"
+            },
+            "require": {
+                "php": "^8.4",
+                "surfacephp/surface": ">=0.1.0 <2.0"
+            },
+            "type": "library",
+            "extra": {
+                "surfacephp": {
+                    "plugin": "qr_scanner",
+                    "android": {
+                        "class": "dev.surfacephp.plugins.scanner.QrScanner",
+                        "sources": "android",
+                        "permissions": [
+                            "android.permission.CAMERA"
+                        ],
+                        "features": [
+                            "android.hardware.camera.any"
+                        ],
+                        "libraries": [
+                            "zxing-core"
+                        ]
+                    }
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Surface\\QrScanner\\": "src/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "On-device QR and barcode scanning for SurfacePHP",
             "transport-options": {
                 "symlink": false,
                 "relative": true

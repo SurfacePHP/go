@@ -17,6 +17,7 @@
                     "surfacephp/network": "0.1.0",
                     "surfacephp/notifications": "0.1.0",
                     "surfacephp/permissions": "0.1.0",
+                    "surfacephp/qr-scanner": "0.1.0",
                     "surfacephp/secure-storage": "0.1.0",
                     "surfacephp/share": "0.1.0",
                     "surfacephp/device": "0.1.0"
@@ -35,6 +36,7 @@
         "surfacephp/network": "0.1.0",
         "surfacephp/notifications": "0.1.0",
         "surfacephp/permissions": "0.1.0",
+        "surfacephp/qr-scanner": "0.1.0",
         "surfacephp/secure-storage": "0.1.0",
         "surfacephp/share": "0.1.0",
         "surfacephp/device": "0.1.0"
