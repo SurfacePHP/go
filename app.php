@@ -129,7 +129,7 @@ App::run(static function () use ($page, $manual, $address, $token, $recent, $the
             new Text('recent-title', 'Recently opened', class: 'text-lg font-semibold'),
             ...($history ?: [new Text('recent-empty', 'Projects you connect to will appear here.', class: 'text-sm text-muted-foreground')]),
         ], class: $cardStyle);
-        $sections[] = new Text('network-hint', 'Connect over the same Wi-Fi network or use Android USB forwarding.', class: 'text-xs text-muted-foreground');
+        $sections[] = new Text('network-hint', 'Connect your device and computer to the same Wi-Fi network.', class: 'text-xs text-muted-foreground');
     } else {
         $choices = [];
         foreach (['system' => 'System', 'light' => 'Light', 'dark' => 'Dark'] as $value => $label) {
@@ -157,12 +157,14 @@ App::run(static function () use ($page, $manual, $address, $token, $recent, $the
             new Text('about-title', 'About Surface Go', class: 'text-lg font-semibold'),
             new Text('about-version', 'Version 0.2.0 • Public preview', class: 'text-sm text-muted-foreground'),
             new Text('about-runtime', 'PHP + native NSH renderer', class: 'text-sm'),
-            new Text('about-plugins', '12 Android plugins built in', class: 'text-sm'),
+            new Text('about-plugins', 'Native plugin availability depends on your platform.', class: 'text-sm'),
             new Text('about-connection', 'Local connections use HTTP. Pair only with a trusted development server.', class: 'text-xs text-muted-foreground'),
         ], class: $cardStyle);
     }
     if ($status->get() !== '') {
-        $sections[] = new Text('status', $status->get(), class: 'text-sm text-destructive');
+        array_splice($sections, $home && !$manual->get() ? 2 : 1, 0, [
+            new Text('status', $status->get(), class: 'text-sm text-destructive'),
+        ]);
     }
     return new Column('surface-go', [
         new Row('header', [
