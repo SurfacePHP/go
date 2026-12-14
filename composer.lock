@@ -4,15 +4,15 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3149ee39678496aa881a20078c1d630b",
+    "content-hash": "514e20a840110b3d39e3c3541fdd3b48",
     "packages": [
         {
             "name": "surfacephp/background-tasks",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/background-tasks",
-                "reference": "faf90cb0759a3e30e884adc00b8b66cb0d81c00f"
+                "reference": "48b2eeda248eadc177caeb5095dd3a0e528bb587"
             },
             "require": {
                 "php": "^8.4",
@@ -51,7 +51,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../plugins/biometrics",
-                "reference": "d282c46697d9709a45ba4a4202b388416e9a03cc"
+                "reference": "ef5a0de83f3bad6a095e9e317149287cafb7b891"
             },
             "require": {
                 "php": "^8.4",
@@ -91,11 +91,11 @@
         },
         {
             "name": "surfacephp/ble",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/ble",
-                "reference": "2f5e115dea4a53c8db209bb413ea3c6c82137621"
+                "reference": "d537153f219b422c1188f87eba4a0dd33c5b3d89"
             },
             "require": {
                 "php": "^8.4",
@@ -134,11 +134,11 @@
         },
         {
             "name": "surfacephp/calendar",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/calendar",
-                "reference": "f8ffafa3f1b04a89518d00abedf5970ef18e2ee1"
+                "reference": "36317d9d40078eafa7dbd2bcf166c9548dc7e0b8"
             },
             "require": {
                 "php": "^8.4",
@@ -171,11 +171,11 @@
         },
         {
             "name": "surfacephp/camera",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/camera",
-                "reference": "9e049266940de72dd3b0179dfb2a6fafb30c0aca"
+                "reference": "0b76d9987eb33429b80bba9421d54d6c9e68b939"
             },
             "require": {
                 "php": "^8.4",
@@ -223,7 +223,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../plugins/charts",
-                "reference": "596e4af70741ada05c2097dc2ada5fb4276d05b8"
+                "reference": "963646026ace1fef08bed6774c5a937b00de452b"
             },
             "require": {
                 "php": "^8.4",
@@ -257,7 +257,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../plugins/clipboard",
-                "reference": "073a43552d1765fe31cc76549e9ed2af04df5a4d"
+                "reference": "ce1e4e6aa084a6a69541752315226f71436efcc8"
             },
             "require": {
                 "php": "^8.4",
@@ -290,11 +290,11 @@
         },
         {
             "name": "surfacephp/contacts",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/contacts",
-                "reference": "04abf061a08876ed2f5c0ec6056bbcd3091d3325"
+                "reference": "df0aee78d8e6d46de14763938880426734536ab8"
             },
             "require": {
                 "php": "^8.4",
@@ -331,7 +331,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../plugins/device",
-                "reference": "8f0a9c61bf1a56a1fd433d37b1fd362680c26e34"
+                "reference": "669fe4c9e78ab5907945b398ae0e02450cdabf97"
             },
             "require": {
                 "php": "^8.4",
@@ -363,7 +363,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../plugins/editor",
-                "reference": "b37d4e4c798d411313e322879baef3b0ab4eb580"
+                "reference": "8a3ed09b98ac01a7572174999c96490698d93c49"
             },
             "require": {
                 "php": "^8.4",
@@ -397,7 +397,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../plugins/emoji-picker",
-                "reference": "b7f633c48c705ba31439b11bea1d3034fb7a5a10"
+                "reference": "f2ec9336e84162759461878fa91e60780d51fa89"
             },
             "require": {
                 "php": "^8.4",
@@ -431,7 +431,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../plugins/files",
-                "reference": "cccf5220b9b261ac5d5fda91282ce0b91ee371ea"
+                "reference": "ebe78f50205bce4ff4fe216301c640c29aacc9aa"
             },
             "require": {
                 "php": "^8.4",
@@ -464,11 +464,11 @@
         },
         {
             "name": "surfacephp/force-update",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/force-update",
-                "reference": "41c7db5604994ae2dbe0dea4569c8f1b220f9cc5"
+                "reference": "25bfa91bf3d1d6525446c8c7293c0133dfaba827"
             },
             "require": {
                 "php": "^8.4",
@@ -505,7 +505,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../plugins/haptics",
-                "reference": "4847d7d733e20bcdd8546cfb5e3616d2e1792555"
+                "reference": "1f7d9c970cc1230ebba35461297a759213263b2c"
             },
             "require": {
                 "php": "^8.4",
@@ -540,11 +540,11 @@
         },
         {
             "name": "surfacephp/location",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/location",
-                "reference": "6eb84607e2b9d62b777b79348b89c2d42adbc471"
+                "reference": "b9ab25ba093decb01bb26ceea36026c4be89165c"
             },
             "require": {
                 "php": "^8.4",
@@ -584,7 +584,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../plugins/math",
-                "reference": "23969740517296487e19ad67f2d2a8a6943c264d"
+                "reference": "c4b78e14506b097162c566890fade9f9c7cfe75e"
             },
             "require": {
                 "php": "^8.4",
@@ -614,11 +614,11 @@
         },
         {
             "name": "surfacephp/native-maps",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/native-maps",
-                "reference": "746a0234f179d4edd4e635feda68db541d226cba"
+                "reference": "9effcb9494f27a8aaecb3343b48ab1ca870b19c1"
             },
             "require": {
                 "php": "^8.4",
@@ -655,7 +655,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../plugins/network",
-                "reference": "502f84b72b26b20ff11730de74e5ca59f09a9d8f"
+                "reference": "a50a1ff8b35d6189b621c613f360ddd294dc8f84"
             },
             "require": {
                 "php": "^8.4",
@@ -690,11 +690,11 @@
         },
         {
             "name": "surfacephp/nfc",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/nfc",
-                "reference": "8fe3cb87e2ab32d4cd2001e3e047b3d7efb0135e"
+                "reference": "787de053e153fac7352f6f34048d05f4e2d4949b"
             },
             "require": {
                 "php": "^8.4",
@@ -736,7 +736,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../plugins/notifications",
-                "reference": "2c25f3db431004f31a9367b44dfaad2ca70415c0"
+                "reference": "1aaa7292e4902bd7dc0ca7c9c2130fc13b3c85d5"
             },
             "require": {
                 "php": "^8.4",
@@ -771,11 +771,11 @@
         },
         {
             "name": "surfacephp/permissions",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/permissions",
-                "reference": "98ac0b89f8d7a638af5c2fd44378a8d42aede412"
+                "reference": "860c2699d09ded4538a8d73068dcf24f9f1a7cc4"
             },
             "require": {
                 "php": "^8.4",
@@ -812,7 +812,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../plugins/photos",
-                "reference": "37e2b9ccb635d5976183280520a2fe0e0759fbee"
+                "reference": "8de8a40cf56031af45c3440d19d7130800dbd31c"
             },
             "require": {
                 "php": "^8.4",
@@ -847,7 +847,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../plugins/push",
-                "reference": "9aa19b344dfca03c0e7b445d3630dfb5fcedf67b"
+                "reference": "459129c31ca89b9e6e9bf602acb9ab518a6a4bb3"
             },
             "require": {
                 "php": "^8.4",
@@ -877,11 +877,11 @@
         },
         {
             "name": "surfacephp/qr-scanner",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/qr-scanner",
-                "reference": "e5c3f6d419ccae07a14cc8bbe63d6c54013dc186"
+                "reference": "c6c738a0585ef6e27bf2b43148df6547e6985df3"
             },
             "require": {
                 "php": "^8.4",
@@ -926,7 +926,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../plugins/rich-editor",
-                "reference": "f2609600dde556bce3bab027f841590bdd0f6c05"
+                "reference": "3f16fc472dc352acc288bb3e7d38022bd1f19d65"
             },
             "require": {
                 "php": "^8.4",
@@ -956,11 +956,11 @@
         },
         {
             "name": "surfacephp/screenshots",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/screenshots",
-                "reference": "90d475ad6b8133b8148800124b5fe8691b238d6b"
+                "reference": "2908691562af4c1262c7611f0a59515795bacc7d"
             },
             "require": {
                 "php": "^8.4",
@@ -997,7 +997,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../plugins/secure-storage",
-                "reference": "31ccf41db43fc8cba5b96e1a28273a539bb01b2d"
+                "reference": "a2710ed90e7e5b74b5c07bb916c18b0b20c6264d"
             },
             "require": {
                 "php": "^8.4",
@@ -1034,7 +1034,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../plugins/share",
-                "reference": "3a95112f7c5f332480a5ebb08e95481afa50341d"
+                "reference": "54d5293bda27d35e38a4961bcda62dd7b616b5f7"
             },
             "require": {
                 "php": "^8.4",
@@ -1067,11 +1067,11 @@
         },
         {
             "name": "surfacephp/shortcuts",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/shortcuts",
-                "reference": "0f18c7dd84b94a73d6cabce328c3cc8a0a6c45dc"
+                "reference": "9c648b9a036bd497b13de389c74752f53e580ae3"
             },
             "require": {
                 "php": "^8.4",
@@ -1108,7 +1108,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../plugins/speech",
-                "reference": "b2cdf8778b4151958d9789a2845e4a09cbc9672a"
+                "reference": "60fb55e0b8c2e761b7f27ddf38831972e9862bd4"
             },
             "require": {
                 "php": "^8.4",
@@ -1142,7 +1142,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../plugins/syntax-highlight",
-                "reference": "63128729047476b33bdec54d7d0341d8e8ed6634"
+                "reference": "2c3ede7f8b858d487e28b6b7f65aef1695da9e81"
             },
             "require": {
                 "php": "^8.4",
@@ -1176,7 +1176,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../plugins/terminal",
-                "reference": "8d74088c6767b0d66eb434a875a4710543bd3ed8"
+                "reference": "52284fef06dea231050ce8bab851790d43f754be"
             },
             "require": {
                 "php": "^8.4",
@@ -1206,11 +1206,11 @@
         },
         {
             "name": "surfacephp/text-to-speech",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/text-to-speech",
-                "reference": "0da6ed3f43006ea497280734bc4e5393944e4160"
+                "reference": "1f3e1fcd83aba531b5d80d2440c21c0045140ae9"
             },
             "require": {
                 "php": "^8.4",
