@@ -55,6 +55,20 @@ CARGO_BUILD_JOBS=1 bash apps/surface-go/build-android.sh x86_64 arm64-v8a
 
 The development APK is written to `dist/surface-go.apk`.
 
+### iOS simulator (development)
+
+On macOS with Xcode, use the SDK source checkout and the matching simulator
+PHP runtime. For Apple Silicon:
+
+```sh
+CARGO_BUILD_JOBS=1 bash apps/surface-go/build-ios.sh aarch64-apple-ios-sim
+```
+
+Install the resulting `.app` from `dist/apple/go/aarch64-apple-ios-sim`.
+Choose manual pairing and enter `http://127.0.0.1:8765` and the token from
+`surface go .` on the Mac. The simulator has no camera. The client links only
+plugins that provide an Apple mobile implementation; the build lists the rest.
+
 </details>
 
 ## Sponsors

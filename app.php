@@ -182,6 +182,8 @@ App::run(static function () use ($page, $manual, $address, $token, $recent, $the
                 $manual->set(false);
             }, class: 'flex-1 h-12 rounded-xl items-center justify-center '.($home ? 'bg-secondary text-foreground' : 'text-muted-foreground')),
             new Button('nav-settings', 'Settings', static fn () => $page->set('settings'), class: 'flex-1 h-12 rounded-xl items-center justify-center '.(!$home ? 'bg-secondary text-foreground' : 'text-muted-foreground')),
-        ], class: 'w-full px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] gap-2 border-t border-border bg-background'),
+        ], class: 'w-full px-4 pt-3 gap-2 border-t border-border bg-background '.(
+            method_exists(App::class, 'screen') ? 'pb-3' : 'pb-[calc(env(safe-area-inset-bottom)+12px)]'
+        )),
     ], class: 'flex-1 w-full bg-background text-foreground');
 }, 'Surface Go', 480, 800);
