@@ -23,7 +23,19 @@
 
 ## Installation
 
-[Download Android APK](https://github.com/SurfacePHP/go/releases) · [Install the desktop SDK](https://github.com/SurfacePHP/surface#installation)
+[Download the APK](https://github.com/SurfacePHP/go/releases) on your Android device.
+On your computer, [install the desktop SDK](https://surfacephp.com/guide/install)
+with **curl** on Linux or macOS:
+
+```sh
+curl -fsSL https://surfacephp.com/install | sh
+```
+
+Or use **Composer** with PHP 8.4.1+:
+
+```sh
+composer global require surfacephp/surface
+```
 
 ## Pair your device
 
