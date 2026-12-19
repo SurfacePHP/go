@@ -8,6 +8,8 @@ require_once __DIR__.'/vendor/autoload.php';
 use Surface\{App, Button, Column, Input, Nsh, Row, Signal, Storage, Text};
 use Surface\QrScanner\QrScanner;
 
+$versionFile = __DIR__.'/vendor/surface-version.txt';
+define('SURFACE_GO_VERSION', is_file($versionFile) ? trim(file_get_contents($versionFile)) : 'dev');
 $storage = new Storage('surface-go');
 $preferences = [];
 try {
@@ -155,7 +157,7 @@ App::run(static function () use ($page, $manual, $address, $token, $recent, $the
         ], class: $cardStyle);
         $sections[] = new Column('about-card', [
             new Text('about-title', 'About Surface Go', class: 'text-lg font-semibold'),
-            new Text('about-version', 'Version 0.4.0 • Public preview', class: 'text-sm text-muted-foreground'),
+            new Text('about-version', 'Version '.SURFACE_GO_VERSION.' • Public preview', class: 'text-sm text-muted-foreground'),
             new Text('about-runtime', 'PHP + native NSH renderer', class: 'text-sm'),
             new Text('about-plugins', 'Native plugin availability depends on your platform.', class: 'text-sm'),
             new Text('about-connection', 'Local connections use HTTP. Pair only with a trusted development server.', class: 'text-xs text-muted-foreground'),
