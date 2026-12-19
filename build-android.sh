@@ -9,6 +9,6 @@ composer --working-dir="$project" reinstall 'surfacephp/*' --no-interaction --no
 export SURFACE_ANDROID_PROJECT="$project" SURFACE_ANDROID_APP_ID=dev.surfacephp.go
 export SURFACE_ANDROID_LABEL="Surface Go"
 export SURFACE_FULL_RUNTIME=1
-export SURFACE_ANDROID_VERSION_NAME=0.3.0 SURFACE_ANDROID_VERSION_CODE=4
+export SURFACE_ANDROID_VERSION_NAME=0.4.0 SURFACE_ANDROID_VERSION_CODE=5
 export SURFACE_ANDROID_OUTPUT="${SURFACE_ANDROID_OUTPUT:-$root/dist/surface-go.apk}"
 exec bash "$root/platform/android/build-apk.sh" "$@"
