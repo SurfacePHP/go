@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1e97443a9ab001b66a35067dc62d5b6b",
+    "content-hash": "73a4deb2e0afdfc6f0194e08cd2898dc",
     "packages": [
         {
             "name": "surfacephp/background-tasks",
@@ -540,11 +540,11 @@
         },
         {
             "name": "surfacephp/location",
-            "version": "0.2.0",
+            "version": "0.2.1",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/location",
-                "reference": "b9ab25ba093decb01bb26ceea36026c4be89165c"
+                "reference": "d7661b35f424b3e069949f016d06d5a20aa176aa"
             },
             "require": {
                 "php": "^8.4",
@@ -690,11 +690,11 @@
         },
         {
             "name": "surfacephp/nfc",
-            "version": "0.2.0",
+            "version": "0.2.1",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/nfc",
-                "reference": "787de053e153fac7352f6f34048d05f4e2d4949b"
+                "reference": "766e2fcaaa114654e987871abf708a74715bab93"
             },
             "require": {
                 "php": "^8.4",

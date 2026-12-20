@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Sourced by both mobile builds after Composer has prepared vendor/.
 version="$(php "$root/scripts/build.php")"
-if [[ ! $version =~ ^([0-9]+)\.([0-9]{1,2})\.([0-9]{1,2})$ ]]; then
+if [[ ! $version =~ ^([0-9]+)\.([0-9]{1,2})\.([0-9]{1,2})(-beta\.[0-9]+)?$ ]]; then
     echo "Unsupported SurfacePHP release version: $version" >&2
     exit 1
 fi
