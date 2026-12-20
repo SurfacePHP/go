@@ -12,6 +12,8 @@ use Surface\Network\Network;
 use Surface\Clipboard\Clipboard;
 use Surface\QrScanner\QrScanner;
 
+$versionFile = __DIR__.'/vendor/surface-version.txt';
+define('SURFACE_GO_VERSION', is_file($versionFile) ? trim(file_get_contents($versionFile)) : 'dev');
 $storage = new Storage('surface-go');
 $preferences = [];
 try {
@@ -239,7 +241,7 @@ App::run(static function () use ($page, $manual, $address, $token, $recent, $pin
         ], class: $cardStyle);
         $sections[] = new Column('about-card', [
             new Text('about-title', 'About Surface Go', class: 'text-lg font-semibold'),
-            new Text('about-version', 'Version 0.4.0 · Build 5', class: 'text-sm text-muted-foreground'),
+            new Text('about-version', 'Version '.SURFACE_GO_VERSION.' • Public preview', class: 'text-sm text-muted-foreground'),
             new Text('about-runtime', 'PHP + native NSH renderer', class: 'text-sm'),
             new Text('about-plugins', 'Native plugin availability depends on your platform.', class: 'text-sm'),
             new Text('about-connection', 'Local connections use HTTP. Pair only with a trusted development server.', class: 'text-xs text-muted-foreground'),
@@ -260,7 +262,7 @@ App::run(static function () use ($page, $manual, $address, $token, $recent, $pin
         new Row('header', [
             new Column('logo', [new Icon('mark', $mark, 25, 120, class: 'text-[#64f5c1]')], class: 'w-10 h-10 rounded-xl bg-[#111c25] items-center justify-center'),
             new Text('title', 'Surface Go', class: 'flex-1 text-xl font-semibold'),
-            new Text('version', 'v0.4.0', class: 'text-xs font-mono text-muted-foreground'),
+            new Text('version', 'v'.SURFACE_GO_VERSION, class: 'text-xs font-mono text-muted-foreground'),
         ], class: 'px-5 py-3 gap-3 items-center border-b border-border'),
         new Nsh($manual->get() ? 'manual-scroll' : $page->get().'-scroll', 'Scroll', children: [
             new Column('page-content', $sections, class: 'w-full gap-4 '.(($screen?->availableWidth() ?? 0) >= 600 ? 'px-16 py-6' : 'p-5')),

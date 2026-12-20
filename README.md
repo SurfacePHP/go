@@ -48,7 +48,7 @@ surface go .
 
 Open **Surface Go** and scan the terminal QR code. Without `qrencode`, choose **Enter server manually** and enter `127.0.0.1:8765` and the printed token. **Paste** reads the clipboard only when tapped.
 
-### New in 0.4.0
+### New in 0.5.0
 
 - **Home** keeps five recent server addresses and up to five pins. Tap an address and enter a fresh token. Different projects on the same address share one entry.
 - **Tools** checks the device network, shows the current viewport and offers Wi-Fi and Android USB setup. A network connection does not guarantee the server is reachable.
