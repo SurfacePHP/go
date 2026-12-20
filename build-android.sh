@@ -8,6 +8,7 @@ composer --working-dir="$project" install --no-interaction --no-progress
 composer --working-dir="$project" reinstall 'surfacephp/*' --no-interaction --no-progress
 export SURFACE_ANDROID_PROJECT="$project" SURFACE_ANDROID_APP_ID=dev.surfacephp.go
 export SURFACE_ANDROID_LABEL="Surface Go"
+export SURFACE_ANDROID_GO=1
 export SURFACE_FULL_RUNTIME=1
 source "$project/version.sh"
 export SURFACE_ANDROID_VERSION_NAME="$version" SURFACE_ANDROID_VERSION_CODE="$code"
