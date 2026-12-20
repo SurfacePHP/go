@@ -10,6 +10,7 @@ require_once __DIR__.'/Servers.php';
 use Surface\{App, Button, Column, Icon, Input, Nsh, Row, Signal, Storage, Text};
 use Surface\Network\Network;
 use Surface\Clipboard\Clipboard;
+use Surface\Device\Device;
 use Surface\QrScanner\QrScanner;
 
 $versionFile = __DIR__.'/vendor/surface-version.txt';
@@ -30,6 +31,7 @@ $status = new Signal('', key: false);
 $scanning = new Signal(false, key: false);
 $confirm = new Signal(false, key: false);
 $network = new Signal('Check the active network on this device.', key: false);
+$device = new Signal('', key: false);
 $save = static function () use ($storage, $theme, $recent, $pinned, $status): void {
     try {
         $storage->writeJson('preferences.json', ['theme' => $theme->get(), 'recent' => $recent->get(), 'pinned' => $pinned->get()]);
@@ -89,7 +91,13 @@ $scan = static function () use ($address, $token, $status, $scanning, $connect):
     }
 };
 
-$check = static function () use ($network): void {
+$check = static function () use ($network, $device): void {
+    try {
+        $info = Device::info();
+        $device->set($info['platform'].' / '.$info['architecture']);
+    } catch (Throwable) {
+        $device->set('');
+    }
     $network->set('Checking...');
     $failed = static fn () => $network->set('Network information unavailable. Try USB or check device settings.');
     try {
@@ -130,9 +138,9 @@ $fieldStyle = 'h-12 w-full rounded-xl px-3 border border-input bg-background';
 $primary = "$buttonStyle bg-[#64f5c1] text-[#10232a]";
 $mark = 'M6 34L74 0L118 22L86 38L68 29L36 45V53L68 69L50 78L6 56Z M114 86L46 120L2 98L34 82L52 91L84 75V67L52 51L70 42L114 64Z';
 
-App::run(static function () use ($page, $manual, $address, $token, $recent, $pinned, $theme, $status, $scanning, $connect, $scan, $save, $buttonStyle, $cardStyle, $fieldStyle, $primary, $mark, $navigate, $confirm, $network, $check, $paste): Column {
+App::run(static function () use ($page, $manual, $address, $token, $recent, $pinned, $theme, $status, $scanning, $connect, $scan, $save, $buttonStyle, $cardStyle, $fieldStyle, $primary, $mark, $navigate, $confirm, $network, $device, $check, $paste): Column {
     $home = $page->get() === 'home';
-    $screen = App::screen();
+    // Leave the initial screen subscription to the paired app so it receives dimensions.
     $sections = [];
     if ($home && $manual->get()) {
         $sections[] = new Text('manual-title', 'Connect manually', class: 'text-3xl font-semibold');
@@ -195,6 +203,7 @@ App::run(static function () use ($page, $manual, $address, $token, $recent, $pin
         $sections[] = new Column('network-card', [
             new Text('network-title', 'Network', class: 'text-lg font-semibold'),
             new Text('network-state', $network->get(), class: 'text-sm text-muted-foreground'),
+            ...($device->get() !== '' ? [new Text('device', $device->get(), class: 'text-sm font-mono')] : []),
             new Button('check', 'Check connection', $check, disabled: $network->get() === 'Checking...', class: "$buttonStyle bg-background"),
         ], class: $cardStyle);
         $sections[] = new Text('usb-title', 'Android USB', class: 'text-lg font-semibold');
@@ -207,9 +216,6 @@ App::run(static function () use ($page, $manual, $address, $token, $recent, $pin
         $sections[] = new Text('wifi-title', 'Trusted Wi-Fi', class: 'text-lg font-semibold');
         $sections[] = new Text('wifi-info', 'Join the same Wi-Fi as your computer. Replace <LAN-IP> with its local IP, then scan the QR code from Home.', class: 'text-sm text-muted-foreground');
         $sections[] = new Text('wifi-command', 'surface go . --host <LAN-IP>', class: 'p-4 rounded-xl bg-[#111c25] font-mono text-sm text-emerald-300');
-        if ($screen) {
-            $sections[] = new Text('viewport', sprintf('Viewport: %.0f × %.0f pt · %s', $screen->width, $screen->height, $screen->breakpoint()), class: 'text-sm text-muted-foreground');
-        }
     } else {
         $choices = [];
         foreach (['system' => 'System', 'light' => 'Light', 'dark' => 'Dark'] as $value => $label) {
@@ -265,7 +271,7 @@ App::run(static function () use ($page, $manual, $address, $token, $recent, $pin
             new Text('version', 'v'.SURFACE_GO_VERSION, class: 'text-xs font-mono text-muted-foreground'),
         ], class: 'px-5 py-3 gap-3 items-center border-b border-border'),
         new Nsh($manual->get() ? 'manual-scroll' : $page->get().'-scroll', 'Scroll', children: [
-            new Column('page-content', $sections, class: 'w-full gap-4 '.(($screen?->availableWidth() ?? 0) >= 600 ? 'px-16 py-6' : 'p-5')),
+            new Column('page-content', $sections, class: 'w-full gap-4 p-5'),
         ], class: 'flex-1 min-h-0 w-full'),
         new Row('navigation', $tabs, class: 'w-full px-4 py-3 gap-2 border-t border-border bg-background'),
     ], class: 'flex-1 w-full bg-background text-foreground');

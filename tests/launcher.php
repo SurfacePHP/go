@@ -32,7 +32,9 @@ try {
     }
     check(count(Servers::history(array_map(fn ($i) => "localhost:$i", range(1, 9)))) === 5, 'History bound');
     check($recent->get() === [Servers::USB, 'http://localhost:4321'], 'History migration');
-    check(str_contains(App::snapshot(), '"colorScheme":"dark"'), 'Theme migration');
+    $home = json_decode(App::snapshot(), true, flags: JSON_THROW_ON_ERROR);
+    check($home['colorScheme'] === 'dark', 'Theme migration');
+    check(empty($home['watchScreen']), 'Launcher consumed preview screen subscription');
     $click = static fn ($id) => App::dispatch($id, 'click');
     $click('recent-0-pin');
     $click('pinned-0');

@@ -51,7 +51,7 @@ Open **Surface Go** and scan the terminal QR code. Without `qrencode`, choose **
 ### New in 0.5.0
 
 - **Home** keeps five recent server addresses and up to five pins. Tap an address and enter a fresh token. Different projects on the same address share one entry.
-- **Tools** checks the device network, shows the current viewport and offers Wi-Fi and Android USB setup. A network connection does not guarantee the server is reachable.
+- **Tools** checks the device network, shows the platform and CPU architecture and offers Wi-Fi and Android USB setup. A network connection does not guarantee the server is reachable.
 - **Settings** lets you clear recent servers after confirmation. To remove a pinned address, unpin it before clearing.
 
 Run `php apps/surface-go/tests/launcher.php` in a SurfacePHP checkout with Composer dependencies installed in both projects.
