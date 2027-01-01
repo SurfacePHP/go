@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Surface\DevClient;
 use Surface\PreviewAddress;
 
 final class Servers
@@ -11,7 +12,7 @@ final class Servers
 
     public static function normalize(string $address): string
     {
-        $address = trim($address);
+        $address = trim($address, " \r\n\t");
         if (!str_contains($address, '://')) {
             $address = 'http://'.$address;
         }
@@ -47,15 +48,7 @@ final class Servers
 
     public static function pairing(#[SensitiveParameter] string $code): array
     {
-        if (!str_starts_with($code, 'surfacego://connect?')) {
-            throw new InvalidArgumentException('Scan the pairing QR code printed by surface go.');
-        }
-        parse_str(substr($code, strlen('surfacego://connect?')), $fields);
-        if (!is_string($fields['server'] ?? null) || !is_string($fields['token'] ?? null)) {
-            throw new InvalidArgumentException('Invalid Surface Go pairing code.');
-        }
-        $server = self::normalize($fields['server']);
-        PreviewAddress::endpoint($server, $fields['token']);
-        return [$server, $fields['token']];
+        [$server, $token] = DevClient::pairing($code);
+        return [self::normalize($server), $token];
     }
 }

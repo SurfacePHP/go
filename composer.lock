@@ -4,15 +4,15 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "73a4deb2e0afdfc6f0194e08cd2898dc",
+    "content-hash": "d539e8f5c8a8ed2ece9cdcf11668a7f3",
     "packages": [
         {
             "name": "surfacephp/background-tasks",
-            "version": "0.2.0",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/background-tasks",
-                "reference": "48b2eeda248eadc177caeb5095dd3a0e528bb587"
+                "reference": "ba9bef35d64939692705a6326b68d96844cc6a09"
             },
             "require": {
                 "php": "^8.4",
@@ -47,11 +47,11 @@
         },
         {
             "name": "surfacephp/biometrics",
-            "version": "0.1.0",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/biometrics",
-                "reference": "ef5a0de83f3bad6a095e9e317149287cafb7b891"
+                "reference": "efc066995971323c72da83659efefb6d99843322"
             },
             "require": {
                 "php": "^8.4",
@@ -91,11 +91,11 @@
         },
         {
             "name": "surfacephp/ble",
-            "version": "0.2.0",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/ble",
-                "reference": "d537153f219b422c1188f87eba4a0dd33c5b3d89"
+                "reference": "ff3d05e7b3e0130f7fad4b5613040ef68c28db3f"
             },
             "require": {
                 "php": "^8.4",
@@ -134,11 +134,11 @@
         },
         {
             "name": "surfacephp/calendar",
-            "version": "0.2.0",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/calendar",
-                "reference": "36317d9d40078eafa7dbd2bcf166c9548dc7e0b8"
+                "reference": "8b532fc8edebb98ee1a65bdda17597d35f0982fb"
             },
             "require": {
                 "php": "^8.4",
@@ -171,11 +171,11 @@
         },
         {
             "name": "surfacephp/camera",
-            "version": "0.2.0",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/camera",
-                "reference": "0b76d9987eb33429b80bba9421d54d6c9e68b939"
+                "reference": "7fbbef791680ab8ca96142bfb5d51260f6974e54"
             },
             "require": {
                 "php": "^8.4",
@@ -219,11 +219,11 @@
         },
         {
             "name": "surfacephp/charts",
-            "version": "0.1.0",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/charts",
-                "reference": "963646026ace1fef08bed6774c5a937b00de452b"
+                "reference": "fd675c63e815b676222d114e9f8772dfeacb3407"
             },
             "require": {
                 "php": "^8.4",
@@ -253,11 +253,11 @@
         },
         {
             "name": "surfacephp/clipboard",
-            "version": "0.1.0",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/clipboard",
-                "reference": "ce1e4e6aa084a6a69541752315226f71436efcc8"
+                "reference": "46ed61fd959778936e660434939ae78b6447432a"
             },
             "require": {
                 "php": "^8.4",
@@ -290,11 +290,11 @@
         },
         {
             "name": "surfacephp/contacts",
-            "version": "0.2.0",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/contacts",
-                "reference": "df0aee78d8e6d46de14763938880426734536ab8"
+                "reference": "4682c4e16bb6cde7a102a8a78d3197173c13b278"
             },
             "require": {
                 "php": "^8.4",
@@ -327,11 +327,11 @@
         },
         {
             "name": "surfacephp/device",
-            "version": "0.1.0",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/device",
-                "reference": "669fe4c9e78ab5907945b398ae0e02450cdabf97"
+                "reference": "0a61e0ce6ce23b26ba19e31ec4b3990a40a68c1f"
             },
             "require": {
                 "php": "^8.4",
@@ -359,11 +359,11 @@
         },
         {
             "name": "surfacephp/editor",
-            "version": "0.1.0",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/editor",
-                "reference": "8a3ed09b98ac01a7572174999c96490698d93c49"
+                "reference": "22ccb81a585fbae41757b51861269d7d9e3220b9"
             },
             "require": {
                 "php": "^8.4",
@@ -393,11 +393,11 @@
         },
         {
             "name": "surfacephp/emoji-picker",
-            "version": "0.1.0",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/emoji-picker",
-                "reference": "f2ec9336e84162759461878fa91e60780d51fa89"
+                "reference": "a4667bc81e15c5ba7913c0e18d64f76f2e5676c4"
             },
             "require": {
                 "php": "^8.4",
@@ -427,11 +427,11 @@
         },
         {
             "name": "surfacephp/files",
-            "version": "0.1.0",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/files",
-                "reference": "ebe78f50205bce4ff4fe216301c640c29aacc9aa"
+                "reference": "460d84bf0a828ccf32d25abf764e3d621bd3cbcf"
             },
             "require": {
                 "php": "^8.4",
@@ -464,11 +464,11 @@
         },
         {
             "name": "surfacephp/force-update",
-            "version": "0.2.0",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/force-update",
-                "reference": "25bfa91bf3d1d6525446c8c7293c0133dfaba827"
+                "reference": "d5aff18def56597f9d313273c3d01a38cbf7f529"
             },
             "require": {
                 "php": "^8.4",
@@ -501,11 +501,11 @@
         },
         {
             "name": "surfacephp/haptics",
-            "version": "0.1.0",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/haptics",
-                "reference": "1f7d9c970cc1230ebba35461297a759213263b2c"
+                "reference": "824f09c3f39e2376f5cb70112f76b01568e4c94f"
             },
             "require": {
                 "php": "^8.4",
@@ -540,11 +540,11 @@
         },
         {
             "name": "surfacephp/location",
-            "version": "0.2.1",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/location",
-                "reference": "d7661b35f424b3e069949f016d06d5a20aa176aa"
+                "reference": "4634af31784df9855fc21d925cc441fcf341fb95"
             },
             "require": {
                 "php": "^8.4",
@@ -580,11 +580,11 @@
         },
         {
             "name": "surfacephp/math",
-            "version": "0.1.0",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/math",
-                "reference": "c4b78e14506b097162c566890fade9f9c7cfe75e"
+                "reference": "7641002ebceaa302b902176bcabf444f0b80ef68"
             },
             "require": {
                 "php": "^8.4",
@@ -614,11 +614,11 @@
         },
         {
             "name": "surfacephp/native-maps",
-            "version": "0.2.0",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/native-maps",
-                "reference": "9effcb9494f27a8aaecb3343b48ab1ca870b19c1"
+                "reference": "0783746d86508e92bdb5fd4b7225be22459b44cb"
             },
             "require": {
                 "php": "^8.4",
@@ -651,11 +651,11 @@
         },
         {
             "name": "surfacephp/network",
-            "version": "0.1.0",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/network",
-                "reference": "a50a1ff8b35d6189b621c613f360ddd294dc8f84"
+                "reference": "e71700405926729498b6ef640847424659a71ec3"
             },
             "require": {
                 "php": "^8.4",
@@ -690,11 +690,11 @@
         },
         {
             "name": "surfacephp/nfc",
-            "version": "0.2.1",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/nfc",
-                "reference": "766e2fcaaa114654e987871abf708a74715bab93"
+                "reference": "caa5a00fdf7e1869c1ce769fcc344ef19a888a30"
             },
             "require": {
                 "php": "^8.4",
@@ -704,6 +704,7 @@
             "extra": {
                 "surfacephp": {
                     "plugin": "nfc",
+                    "desktopPlatforms": [],
                     "android": {
                         "class": "dev.surfacephp.plugins.nfc.Nfc",
                         "sources": "android",
@@ -732,11 +733,11 @@
         },
         {
             "name": "surfacephp/notifications",
-            "version": "0.1.0",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/notifications",
-                "reference": "1aaa7292e4902bd7dc0ca7c9c2130fc13b3c85d5"
+                "reference": "c8d031f374634e95b719f0de71f66ebad64839d1"
             },
             "require": {
                 "php": "^8.4",
@@ -771,11 +772,11 @@
         },
         {
             "name": "surfacephp/permissions",
-            "version": "0.2.0",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/permissions",
-                "reference": "860c2699d09ded4538a8d73068dcf24f9f1a7cc4"
+                "reference": "34d1859f47c78263f5d69fc4d99e617836ed7152"
             },
             "require": {
                 "php": "^8.4",
@@ -808,11 +809,11 @@
         },
         {
             "name": "surfacephp/photos",
-            "version": "0.1.0",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/photos",
-                "reference": "8de8a40cf56031af45c3440d19d7130800dbd31c"
+                "reference": "207bbad5dd70fb5786acf885dfbf090af2f7f4da"
             },
             "require": {
                 "php": "^8.4",
@@ -843,11 +844,11 @@
         },
         {
             "name": "surfacephp/push",
-            "version": "0.1.0",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/push",
-                "reference": "459129c31ca89b9e6e9bf602acb9ab518a6a4bb3"
+                "reference": "72f6d1dbcb81a48fd053ad5752a1423abfac65b2"
             },
             "require": {
                 "php": "^8.4",
@@ -877,11 +878,11 @@
         },
         {
             "name": "surfacephp/qr-scanner",
-            "version": "0.2.0",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/qr-scanner",
-                "reference": "c6c738a0585ef6e27bf2b43148df6547e6985df3"
+                "reference": "77e9d19ec399c3c911a8adce0c46eb9aa52dc1f9"
             },
             "require": {
                 "php": "^8.4",
@@ -922,11 +923,11 @@
         },
         {
             "name": "surfacephp/rich-editor",
-            "version": "0.1.0",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/rich-editor",
-                "reference": "3f16fc472dc352acc288bb3e7d38022bd1f19d65"
+                "reference": "b36aab5ceb9fe15c8aca18c944d92d994b73e398"
             },
             "require": {
                 "php": "^8.4",
@@ -956,15 +957,15 @@
         },
         {
             "name": "surfacephp/screenshots",
-            "version": "0.2.0",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/screenshots",
-                "reference": "2908691562af4c1262c7611f0a59515795bacc7d"
+                "reference": "38df19401e93b0a2237b89433cf1e09f75f68774"
             },
             "require": {
                 "php": "^8.4",
-                "surfacephp/surface": ">=0.1.0 <2.0"
+                "surfacephp/surface": ">=1.0.0-rc.1 <2.0"
             },
             "type": "library",
             "extra": {
@@ -973,7 +974,9 @@
                     "android": {
                         "class": "dev.surfacephp.plugins.screenshots.Screenshots",
                         "sources": "android",
-                        "permissions": []
+                        "permissions": [
+                            "android.permission.DETECT_SCREEN_RECORDING"
+                        ]
                     }
                 }
             },
@@ -993,11 +996,11 @@
         },
         {
             "name": "surfacephp/secure-storage",
-            "version": "0.1.0",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/secure-storage",
-                "reference": "a2710ed90e7e5b74b5c07bb916c18b0b20c6264d"
+                "reference": "fe8df30ad687cc8f769e94b8f49b2038a5a914d3"
             },
             "require": {
                 "php": "^8.4",
@@ -1030,11 +1033,11 @@
         },
         {
             "name": "surfacephp/share",
-            "version": "0.1.0",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/share",
-                "reference": "54d5293bda27d35e38a4961bcda62dd7b616b5f7"
+                "reference": "27f69d0005acd0f8c18e33b151a70647ff3c6fde"
             },
             "require": {
                 "php": "^8.4",
@@ -1067,11 +1070,11 @@
         },
         {
             "name": "surfacephp/shortcuts",
-            "version": "0.2.0",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/shortcuts",
-                "reference": "9c648b9a036bd497b13de389c74752f53e580ae3"
+                "reference": "7ffbae90d0c783cdf9a9b68dbcc39fa73e08e81e"
             },
             "require": {
                 "php": "^8.4",
@@ -1104,11 +1107,11 @@
         },
         {
             "name": "surfacephp/speech",
-            "version": "0.1.0",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/speech",
-                "reference": "60fb55e0b8c2e761b7f27ddf38831972e9862bd4"
+                "reference": "1496a92f0bfad7b5a14e6d07e429bede48d7fc33"
             },
             "require": {
                 "php": "^8.4",
@@ -1138,11 +1141,11 @@
         },
         {
             "name": "surfacephp/syntax-highlight",
-            "version": "0.1.0",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/syntax-highlight",
-                "reference": "2c3ede7f8b858d487e28b6b7f65aef1695da9e81"
+                "reference": "8d706540a5a8a15cae29bb4d2cf123e7bc38764a"
             },
             "require": {
                 "php": "^8.4",
@@ -1172,11 +1175,11 @@
         },
         {
             "name": "surfacephp/terminal",
-            "version": "0.1.0",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/terminal",
-                "reference": "52284fef06dea231050ce8bab851790d43f754be"
+                "reference": "3467cbe342c3e099e5299e82b8fd01fb367c6b2b"
             },
             "require": {
                 "php": "^8.4",
@@ -1206,11 +1209,11 @@
         },
         {
             "name": "surfacephp/text-to-speech",
-            "version": "0.2.0",
+            "version": "1.0.0",
             "dist": {
                 "type": "path",
                 "url": "../../plugins/text-to-speech",
-                "reference": "1f3e1fcd83aba531b5d80d2440c21c0045140ae9"
+                "reference": "488aa2558cb8ecc2d5f2f92b43abfbef0c3bd8c2"
             },
             "require": {
                 "php": "^8.4",
@@ -1249,7 +1252,7 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": "^8.4"
+        "php": "^8.4.1"
     },
     "platform-dev": {},
     "plugin-api-version": "2.11.0"

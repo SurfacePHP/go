@@ -29,6 +29,7 @@ $address = new Signal(Servers::USB, key: false);
 $token = new Signal('', key: false);
 $status = new Signal('', key: false);
 $scanning = new Signal(false, key: false);
+$pairingRevision = new Signal(0, key: false);
 $confirm = new Signal(false, key: false);
 $network = new Signal('Check the active network on this device.', key: false);
 $device = new Signal('', key: false);
@@ -41,7 +42,9 @@ $save = static function () use ($storage, $theme, $recent, $pinned, $status): vo
 };
 App::colorScheme($theme->get() === 'system' ? null : $theme->get());
 
-$navigate = static function (string $target, ?string $server = null) use ($page, $manual, $token, $address, $status, $confirm): void {
+$navigate = static function (string $target, ?string $server = null) use ($page, $manual, $token, $address, $status, $confirm, $scanning, $pairingRevision): void {
+    ++$pairingRevision->value;
+    $scanning->set(false);
     $page->set($target);
     $manual->set($server !== null);
     $address->set($server ?? Servers::USB);
@@ -49,10 +52,11 @@ $navigate = static function (string $target, ?string $server = null) use ($page,
     $status->set('');
     $confirm->set(false);
 };
-$connect = static function () use ($address, $token, $recent, $pinned, $status, $save, $navigate): void {
+$connect = static function () use ($address, $token, $recent, $pinned, $status, $save, $navigate, $pairingRevision): void {
+    ++$pairingRevision->value;
     try {
         $server = Servers::normalize($address->get());
-        App::connectPreview($server, trim($token->get()), showHome: true);
+        App::connectPreview($server, trim($token->get(), " \r\n\t"), showHome: true);
         $recent->set(Servers::history([$server, ...$recent->get()], $pinned->get()));
         $navigate('home');
         $save();
@@ -61,12 +65,19 @@ $connect = static function () use ($address, $token, $recent, $pinned, $status, 
         $status->set($error->getMessage());
     }
 };
-$scan = static function () use ($address, $token, $status, $scanning, $connect): void {
+$scan = static function () use ($address, $token, $status, $scanning, $connect, $pairingRevision): void {
+    if ($scanning->get()) {
+        return;
+    }
+    $revision = ++$pairingRevision->value;
     $scanning->set(true);
     $status->set('');
     try {
         QrScanner::scan()->then(
-            static function (?string $code) use ($address, $token, $status, $scanning, $connect): void {
+            static function (?string $code) use ($address, $token, $status, $scanning, $connect, $revision, $pairingRevision): void {
+                if ($revision !== $pairingRevision->value) {
+                    return;
+                }
                 $scanning->set(false);
                 if ($code === null) {
                     return;
@@ -80,7 +91,10 @@ $scan = static function () use ($address, $token, $status, $scanning, $connect):
                     $status->set($error->getMessage());
                 }
             },
-            static function (Throwable $error) use ($status, $scanning): void {
+            static function (Throwable $error) use ($status, $scanning, $revision, $pairingRevision): void {
+                if ($revision !== $pairingRevision->value) {
+                    return;
+                }
                 $scanning->set(false);
                 $status->set($error->getMessage());
             },
@@ -111,15 +125,32 @@ $check = static function () use ($network, $device): void {
         $failed();
     }
 };
-$paste = static function () use ($token, $status, $manual, $address): void {
-    $failed = static fn () => $status->set('Cannot read the clipboard. Enter the token manually.');
-    $target = $address->get();
+$editAddress = static function (string $url) use ($address, $token, $pairingRevision): void {
+    if ($url !== $address->get()) {
+        ++$pairingRevision->value;
+        $token->set('');
+        $address->set($url);
+    }
+};
+$editToken = static function (string $value) use ($token, $pairingRevision): void {
+    if ($value !== $token->get()) {
+        ++$pairingRevision->value;
+        $token->set($value);
+    }
+};
+$paste = static function () use ($token, $status, $pairingRevision): void {
+    $revision = ++$pairingRevision->value;
+    $failed = static function () use ($status, $revision, $pairingRevision): void {
+        if ($revision === $pairingRevision->value) {
+            $status->set('Cannot read the clipboard. Enter the token manually.');
+        }
+    };
     try {
-        Clipboard::readText()->then(static function ($value) use ($manual, $address, $target, $token, $status): void {
-            if (!$manual->get() || $target !== $address->get()) {
+        Clipboard::readText()->then(static function ($value) use ($revision, $pairingRevision, $token, $status): void {
+            if ($revision !== $pairingRevision->value) {
                 return;
             }
-            $value = is_string($value) ? trim($value) : '';
+            $value = is_string($value) ? trim($value, " \r\n\t") : '';
             if (!preg_match('/\A[A-Za-z0-9_-]{43}\z/', $value)) {
                 $status->set('Copy the 43-character token from your terminal first.');
                 return;
@@ -138,7 +169,7 @@ $fieldStyle = 'h-12 w-full rounded-xl px-3 border border-input bg-background';
 $primary = "$buttonStyle bg-[#64f5c1] text-[#10232a]";
 $mark = 'M6 34L74 0L118 22L86 38L68 29L36 45V53L68 69L50 78L6 56Z M114 86L46 120L2 98L34 82L52 91L84 75V67L52 51L70 42L114 64Z';
 
-App::run(static function () use ($page, $manual, $address, $token, $recent, $pinned, $theme, $status, $scanning, $connect, $scan, $save, $buttonStyle, $cardStyle, $fieldStyle, $primary, $mark, $navigate, $confirm, $network, $device, $check, $paste): Column {
+App::run(static function () use ($page, $manual, $address, $token, $recent, $pinned, $theme, $status, $scanning, $connect, $scan, $save, $buttonStyle, $cardStyle, $fieldStyle, $primary, $mark, $navigate, $confirm, $network, $device, $check, $paste, $editAddress, $editToken): Column {
     $home = $page->get() === 'home';
     // Leave the initial screen subscription to the paired app so it receives dimensions.
     $sections = [];
@@ -146,10 +177,10 @@ App::run(static function () use ($page, $manual, $address, $token, $recent, $pin
         $sections[] = new Text('manual-title', 'Connect manually', class: 'text-3xl font-semibold');
         $sections[] = new Column('manual-card', [
             new Text('address-label', 'Server address', class: 'text-sm font-medium'),
-            new Input('address', $address->get(), $address->set(...), placeholder: 'http://192.168.1.10:8765', class: $fieldStyle),
+            new Input('address', $address->get(), $editAddress, placeholder: 'http://192.168.1.10:8765', class: $fieldStyle),
             new Text('token-label', 'Pairing token', class: 'text-sm font-medium'),
             new Row('token-controls', [
-                new Input('token', $token->get(), $token->set(...), placeholder: 'Enter token',
+                new Input('token', $token->get(), $editToken, placeholder: 'Enter token',
                     class: 'flex-1 h-12 rounded-xl px-3 border border-input bg-background', masked: true),
                 new Button('paste', 'Paste', $paste, class: 'h-12 px-3 rounded-xl bg-background items-center justify-center font-semibold'),
             ], class: 'gap-2 items-center'),

@@ -48,6 +48,10 @@ surface go .
 
 Open **Surface Go** and scan the terminal QR code. Without `qrencode`, choose **Enter server manually** and enter `127.0.0.1:8765` and the printed token. **Paste** reads the clipboard only when tapped.
 
+Use one server address and its matching token. If you edit the address,
+enter the token again. Leaving the screen cancels pending scan and paste
+results. Editing the token also discards a pending clipboard read.
+
 ### New in 0.5.0
 
 - **Home** keeps five recent server addresses and up to five pins. Tap an address and enter a fresh token. Different projects on the same address share one entry.
@@ -73,7 +77,14 @@ Build from a recursive [SurfacePHP checkout](https://github.com/SurfacePHP/surfa
 CARGO_BUILD_JOBS=1 bash apps/surface-go/build-android.sh x86_64 arm64-v8a
 ```
 
-The development APK is written to `dist/surface-go.apk`.
+The development APK is written to `dist/surface-go.apk`. Both mobile build
+scripts use PHP and Composer to install the 33 locked plugins offline in
+a fresh temporary project. They copy the same plugin sources as the SDK
+catalog and skip Git and Cargo caches. The checkout's `vendor/` stays intact.
+
+To inspect the project before compiling, run
+`php apps/surface-go/prepare.php /path/to/new-directory`. Supply
+`--composer-phar /path/to/composer.phar` to use a local PHAR.
 
 ### iOS simulator (development)
 
