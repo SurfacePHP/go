@@ -1,0 +1,54 @@
+name: Attach verified 1.0.0 launcher binaries
+on:
+  push:
+    branches: [ci/stage-1.0.0]
+permissions:
+  contents: write
+env:
+  SDK_REVISION: 4bef04b73a96b50521b658f8486b88a27998798d
+  SDK_RUN: '53064887683'
+  TARGET: 83a575fef1351fe7336f5a04080549c6346f53ad
+  DRAFT: '506028511'
+jobs:
+  stage:
+    if: github.repository == 'SurfacePHP/go' && github.ref == 'refs/heads/ci/stage-1.0.0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Copy exact bytes from the verified SDK staging run to the empty draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          base=repos/SurfacePHP/surface/actions
+          gh api "$base/runs/$SDK_RUN" | jq -e '
+            .head_branch=="release/1.0.0" and .head_sha==env.SDK_REVISION and .event=="push" and
+            .head_repository.id==1486497706 and .path==".github/workflows/rc.yml" and .conclusion=="success"'
+          gh api repos/SurfacePHP/surface-acceptance/actions/runs/53071535375 | jq -e '
+            .head_sha=="95d03511af1f7ea4fd6b0be0cdeed3d26977bbbb" and .path==".github/workflows/distribution.yml" and .conclusion=="success"'
+          gh api "$base/runs/$SDK_RUN/artifacts?per_page=100" > assets.json
+          gh api repos/SurfacePHP/surface/branches/release%2F1.0.0 | jq -e '.commit.sha==env.SDK_REVISION'
+          gh api "repos/$GITHUB_REPOSITORY/branches/release%2F1.0.0" | jq -e '.commit.sha==env.TARGET'
+          endpoint="repos/$GITHUB_REPOSITORY/releases/$DRAFT"
+          gh api "$endpoint" | jq -e '.draft and .target_commitish==env.TARGET and .tag_name=="v1.0.0" and (.assets|length)==0'
+          mkdir upload
+          while read -r name outer member digest file; do
+            [[ $digest =~ ^[a-f0-9]{64}$ && $file =~ ^surface-[a-z0-9.-]+$ ]]
+            id=$(jq -er --arg name "$name" --arg digest "sha256:$outer" '
+              [.artifacts[] | select(.name==$name and .digest==$digest and .expired==false and
+              .workflow_run.head_sha==env.SDK_REVISION)]|select(length==1)|.[0].id' assets.json)
+            gh api --allow-escape-sequences "$base/artifacts/$id/zip" > wrapper.zip
+            echo "$outer  wrapper.zip" | sha256sum -c -
+            unzip -p wrapper.zip "$member" > "upload/$file"
+            echo "$digest  $file" > "upload/$file.sha256"
+            (cd upload && sha256sum --strict -c "$file.sha256")
+            unzip -tq "upload/$file"
+          done <<'FILES'
+          linux-sdk c212154c46912fe8120774b0f8c836537f1511e9d501fd917a7e71bc5d2a74e5 android/go.apk 4322097b452c7c695154333bd499168ba6e2fb7005c3bce503dcbd1dcb80d854 surface-go-1.0.0.apk
+          ios-native-smoke 49640fe9b3c5fb38a9ac7412da0589498a53ae2b6b4d674b4f43669c267170ab SurfaceGo.app.zip ee0e0c2b78e56610c091413162d9b7e1bc827022e348e5828fad55f0191c105a surface-go-1.0.0-ios-simulator.app.zip
+          FILES
+          gh release upload v1.0.0 --repo "$GITHUB_REPOSITORY" upload/*
+          (cd upload && sha256sum *) | sort > expected
+          gh api "$endpoint/assets" --jq '.[]|select(.state=="uploaded")|(.digest|ltrimstr("sha256:"))+"  "+.name' | sort > actual
+          diff -u expected actual
